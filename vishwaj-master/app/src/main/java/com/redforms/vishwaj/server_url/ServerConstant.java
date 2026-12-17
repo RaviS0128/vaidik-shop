@@ -9,7 +9,7 @@ public class ServerConstant {
         public static final String AFFELIATION_URL = "https://www.amazon.in/?&_encoding=UTF8&tag=neuespay-21&linkCode=ur2&linkId=977973907ff36615452494eae4e24372&camp=3638&creative=24630";
         public static final String DYNAMIC_LINK_BASEURL = "https://lexicoapp.page.link";
         public static final String SUFIX_LINK_BASEURL = "https://play.google.com/store/apps/details?id=com.facebook.orca";
-        public static final String BASEURL = "http://api.vishwaj.in/";
+        public static final String BASEURL = "https://raviestaps-002-site14.itempurl.com/";
         public static final String IMAGE_BASEURL = "http://www.dairydelight.online/admin/upload/";
         public static final String LOGIN = BASEURL + "app/islogin/";
         public static final String REGISTRATION = BASEURL + "app/register/";

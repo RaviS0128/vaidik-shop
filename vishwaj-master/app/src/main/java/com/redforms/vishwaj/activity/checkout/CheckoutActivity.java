@@ -187,7 +187,7 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
         try {
             JSONObject options = new JSONObject();
 
-            options.put("name", "Vishwaj");
+            options.put("name", "VAIDIK SHOP");
             // options.put("description", "Reference No. #123456");
             //  options.put("order_id", "123456");//from response of step 3.
             options.put("currency", "INR");

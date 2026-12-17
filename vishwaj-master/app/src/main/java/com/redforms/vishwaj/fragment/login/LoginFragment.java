@@ -68,7 +68,7 @@ public class LoginFragment extends BaseFragment {
             dismissLoader();
             if (loginModel != null) {
                 if (loginModel.getResponseCode().equals("200")) {
-                    Toast.makeText(getContext(), "Welcome to Vishwaj", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Welcome to VAIDIK SHOP", Toast.LENGTH_SHORT).show();
                     storeStringData(StaticContent.UserDetail.USER_ID, loginModel.getResponseData().get(0).getUserId());
                     storeStringData(StaticContent.UserDetail.USER_NAME, loginModel.getResponseData().get(0).getUsername());
                     Navigation.findNavController(binding.getRoot()).navigate(LoginFragmentDirections.actionLoginFragmentToHomeNavigationFragment());

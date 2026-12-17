@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "537315873856",
+    "project_id": "e-commerce-23190",
+    "storage_bucket": "e-commerce-23190.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:537315873856:android:59b45c074e36c4ffefbba5",
+        "android_client_info": {
+          "package_name": "com.redforms.vishwaj"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "537315873856-o21pqahda35lbd545ito1hnfpogjgvkk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOPBEiitRAVENMq6voTZnLLmSFusBGUP4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "537315873856-o21pqahda35lbd545ito1hnfpogjgvkk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

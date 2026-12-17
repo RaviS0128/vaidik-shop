@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/profile"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/profile"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/wishlist"
+        android:icon="@drawable/ic_wishlist"
+        android:title="@string/wishlist"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/my_orders"
+        android:icon="@drawable/ic_my_orders"
+        android:title="@string/my_orders"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/cart"
+        android:icon="@drawable/ic_cart"
+        android:title="@string/cart"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/about_us"
+        android:icon="@drawable/ic_about_us"
+        android:title="@string/about_us"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/share"
+        android:icon="@drawable/ic_share"
+        android:title="@string/share"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/log_out"
+        android:icon="@drawable/ic_logout"
+        android:title="Log out"
+        app:showAsAction="always" />
+</menu>

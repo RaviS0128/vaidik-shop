@@ -104,6 +104,10 @@ public class ProductDetailDataItem {
 		return productPriceS;
 	}
 
+	public void setProductPriceS(List<ProductPriceSItem> productPriceS){
+		this.productPriceS = productPriceS;
+	}
+
 	public String getProductStartDate(){
 		return productStartDate;
 	}

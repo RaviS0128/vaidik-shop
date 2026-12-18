@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="purple_200">#7BAE00</color>
-    <color name="purple_500">#6B9900</color>
-    <color name="purple_700">#557900</color>
+    <color name="purple_500">#6B1D1D</color>
+    <color name="purple_700">#6B1D1D</color>
+    <color name="button_color">#F28A16</color>
     <color name="brand_surface">#EFF7E5</color>
     <color name="teal_200">#91C400</color>
     <color name="teal_700">#557900</color>

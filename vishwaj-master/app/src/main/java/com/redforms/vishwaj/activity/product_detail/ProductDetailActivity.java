@@ -27,6 +27,7 @@ import com.redforms.vishwaj.utility.LoadImage;
 import com.redforms.vishwaj.utility.StaticContent;
 import com.redforms.vishwaj.utility.Utility;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDetailActivity extends BaseActivity implements SpecialProductAdapter.SpecialSelectedProductInterface {
@@ -141,48 +142,54 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
             dismissLoader();
             if (productDetailModel != null) {
                 this.productDetailModelData = productDetailModel;
-                LoadImage.loadImageNormal(binding.imageProduct, productDetailModelData.getResponseData().get(0).getImage());
-                binding.textProductTitle.setText(productDetailModelData.getResponseData().get(0).getProductName());
-                binding.textProductDescription.setText(Html.fromHtml(productDetailModelData.getResponseData().get(0).getDescription()));
-                priceSpinnerAdapter = new PriceSpinnerAdapter(this, R.layout.spinner_drop_down, productDetailModelData.getResponseData().get(0).getProductPriceS());
+                ProductDetailDataItem product = productDetailModelData.getResponseData().get(0);
+                ensurePriceOptions(product);
+                LoadImage.loadImageNormal(binding.imageProduct, product.getImage());
+                binding.textProductTitle.setText(product.getProductName());
+                binding.textProductDescription.setText(Html.fromHtml(product.getDescription()));
+                priceSpinnerAdapter = new PriceSpinnerAdapter(
+                        this,
+                        R.layout.spinner_drop_down,
+                        product.getProductPriceS(),
+                        product.getPrice());
                 binding.spinnerPrice.setAdapter(priceSpinnerAdapter);
-                if (productDetailModelData.getResponseData().get(0).getSelectedItems().size() > 0) {
-                    int count = productDetailModelData.getResponseData().get(0).getProductPriceS().size();
+                if (product.getSelectedItems().size() > 0) {
+                    int count = product.getProductPriceS().size();
                     for (int i = 0; i < count; i++) {
-                        if (productDetailModelData.getResponseData().get(0).getSelectedItems().get(0).getSelectedSpecificationId() == productDetailModelData.getResponseData().get(0).getProductPriceS().get(i).getProductSpecificationId()) {
+                        if (product.getSelectedItems().get(0).getSelectedSpecificationId() == product.getProductPriceS().get(i).getProductSpecificationId()) {
                             binding.spinnerPrice.setSelection(i);
                             break;
                         }
                     }
-                    if (productDetailModelData.getResponseData().get(0).getSelectedItems().get(0).getSelectedQty() > 0) {
+                    if (product.getSelectedItems().get(0).getSelectedQty() > 0) {
                         binding.linearAddToCart.setVisibility(View.VISIBLE);
                         binding.textAddToCart.setVisibility(View.GONE);
-                        binding.textQuantity.setText(String.valueOf(productDetailModelData.getResponseData().get(0).getSelectedItems().get(0).getSelectedQty()));
+                        binding.textQuantity.setText(String.valueOf(product.getSelectedItems().get(0).getSelectedQty()));
                         binding.imageAdd.setOnClickListener(view -> {
                             if (binding.progress.getVisibility() != View.VISIBLE) {
-                                if (productDetailModelData.getResponseData().get(0).getProductPriceS().size() == 0) {
+                                if (product.getProductPriceS().size() == 0) {
                                     alert("No data found", "Price and quantity not found");
                                     return;
                                 }
                                 int quantity = 0;
-                                if (productDetailModelData.getResponseData().get(0).getSelectedItems().size() > 0) {
-                                    quantity = productDetailModelData.getResponseData().get(0).getSelectedItems().get(0).getSelectedQty();
+                                if (product.getSelectedItems().size() > 0) {
+                                    quantity = product.getSelectedItems().get(0).getSelectedQty();
                                 }
                                 quantity = quantity + 1;
                                 binding.progress.setVisibility(View.VISIBLE);
                                 binding.textQuantity.setText("");
-                                cartViewModel.addRemoveFromCartProductDetail(productDetailModelData.getResponseData().get(0), getSelectedPricePosition(productDetailModelData.getResponseData().get(0)), quantity, 0, true);
+                                cartViewModel.addRemoveFromCartProductDetail(product, getSelectedPricePosition(product), quantity, 0, true);
                             }
                         });
                         binding.imageRemove.setOnClickListener(view -> {
                             if (binding.progress.getVisibility() != View.VISIBLE) {
-                                if (productDetailModelData.getResponseData().get(0).getProductPriceS().size() == 0) {
+                                if (product.getProductPriceS().size() == 0) {
                                     alert("No data found", "Price and quantity not found");
                                     return;
                                 }
                                 int quantity = 0;
-                                if (productDetailModelData.getResponseData().get(0).getSelectedItems().size() > 0) {
-                                    quantity = productDetailModelData.getResponseData().get(0).getSelectedItems().get(0).getSelectedQty();
+                                if (product.getSelectedItems().size() > 0) {
+                                    quantity = product.getSelectedItems().get(0).getSelectedQty();
                                 }
                                 quantity = quantity - 1;
                                 if (quantity < 0) {
@@ -190,24 +197,17 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
                                 }
                                 binding.progress.setVisibility(View.VISIBLE);
                                 binding.textQuantity.setText("");
-                                cartViewModel.addRemoveFromCartProductDetail(productDetailModelData.getResponseData().get(0), getSelectedPricePosition(productDetailModelData.getResponseData().get(0)), quantity, 0, false);
+                                cartViewModel.addRemoveFromCartProductDetail(product, getSelectedPricePosition(product), quantity, 0, false);
                             }
                         });
                     } else {
-                        if (productDetailModelData.getResponseData().get(0).getSelectedItems().get(0).getSelectedQty() > 0) {
-                            binding.linearAddToCart.setVisibility(View.VISIBLE);
-                            binding.textQuantity.setText(String.valueOf(productDetailModelData.getResponseData().get(0).getSelectedItems().get(0)));
-                            binding.textAddToCart.setVisibility(View.GONE);
-                        } else {
-                            binding.linearAddToCart.setVisibility(View.GONE);
-                            binding.textQuantity.setText("0");
-
-                            binding.textAddToCart.setVisibility(View.VISIBLE);
-                        }
+                        binding.linearAddToCart.setVisibility(View.GONE);
+                        binding.textQuantity.setText("0");
+                        binding.textAddToCart.setVisibility(View.VISIBLE);
                         binding.progress.setVisibility(View.GONE);
                     }
                 } else {
-                    binding.linearAddToCart.setVisibility(View.VISIBLE);
+                    binding.linearAddToCart.setVisibility(View.GONE);
                     binding.textAddToCart.setVisibility(View.VISIBLE);
 
                 }
@@ -227,8 +227,8 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
 
         cartViewModel.addToCartData.observe(this
                 , addToCartModel -> {
-                    if (addToCartModel != null) {
-                        if (addToCartModel.getResponseCode().equals("200")) {
+                    binding.progress.setVisibility(View.GONE);
+                    if (addToCartModel != null && "200".equals(addToCartModel.getResponseCode())) {
 
                             productDetailViewModel.getProductDetail(mProductId);
                             Intent intent = new Intent(StaticContent.IntentFilter.MY_CART);
@@ -238,9 +238,32 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
                             Intent intentHomeNavigation = new Intent(StaticContent.IntentFilter.DASHBOARD);
                             intent.putExtra(StaticContent.IntentKey.REFRESH_CART_LIST, true);
                             LocalBroadcastManager.getInstance(getApplicationContext()).sendBroadcast(intentHomeNavigation);
-                        }
+                    } else {
+                        showSnakeBar("Unable to add to cart", binding.getRoot());
                     }
                 });
+    }
+
+    private void ensurePriceOptions(ProductDetailDataItem product) {
+        List<com.redforms.vishwaj.activity.product_detail.model.ProductPriceSItem> prices =
+                product.getProductPriceS();
+        if (prices == null || prices.isEmpty()) {
+            prices = new ArrayList<>();
+            com.redforms.vishwaj.activity.product_detail.model.ProductPriceSItem fallback =
+                    new com.redforms.vishwaj.activity.product_detail.model.ProductPriceSItem();
+            fallback.setPrice(product.getPrice());
+            fallback.setProductSpecificationId(0);
+            fallback.setSpecification("Standard");
+            prices.add(fallback);
+            product.setProductPriceS(prices);
+            return;
+        }
+
+        for (com.redforms.vishwaj.activity.product_detail.model.ProductPriceSItem price : prices) {
+            if (price.getPrice() <= 0) {
+                price.setPrice(product.getPrice());
+            }
+        }
     }
 
     private int getSelectedPricePosition(ProductDetailDataItem productDetailDataItem) {

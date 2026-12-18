@@ -91,7 +91,7 @@
                 android:layout_marginEnd="10dp"
                 app:cardCornerRadius="5dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@android:color/holo_blue_bright"
+                app:strokeColor="@color/button_color"
                 app:strokeWidth="0.8dp">
 
 
@@ -112,7 +112,7 @@
                 app:cardBackgroundColor="@android:color/white"
                 app:cardCornerRadius="5dp"
                 app:cardElevation="1dp"
-                app:strokeColor="@android:color/holo_blue_light"
+                app:strokeColor="@color/button_color"
                 app:strokeWidth="1dp">
 
                 <FrameLayout
@@ -131,7 +131,7 @@
                         android:id="@+id/textAddToCart"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@android:color/holo_blue_bright"
+                        android:background="@color/button_color"
                         android:gravity="center"
                         android:text="Add to cart"
                         android:textColor="@android:color/white"
@@ -154,12 +154,13 @@
                             android:layout_marginStart="20dp"
                             android:layout_marginEnd="20dp"
                             android:layout_weight="1"
-                            android:src="@drawable/ic_remove" />
+                            android:src="@drawable/ic_remove"
+                            android:tint="@color/button_color" />
 
                         <View
                             android:layout_width="1dp"
                             android:layout_height="match_parent"
-                            android:background="@android:color/holo_blue_bright" />
+                            android:background="@color/button_color" />
 
                         <TextView
                             android:id="@+id/textQuantity"
@@ -171,12 +172,12 @@
                             android:gravity="center"
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"
-                            android:textColor="@android:color/holo_blue_bright" />
+                            android:textColor="@color/button_color" />
 
                         <View
                             android:layout_width="1dp"
                             android:layout_height="match_parent"
-                            android:background="@android:color/holo_blue_bright" />
+                            android:background="@color/button_color" />
 
                         <ImageView
                             android:id="@+id/imageAdd"
@@ -185,7 +186,8 @@
                             android:layout_marginStart="20dp"
                             android:layout_marginEnd="20dp"
                             android:layout_weight="1"
-                            android:src="@drawable/ic_add" />
+                            android:src="@drawable/ic_add"
+                            android:tint="@color/button_color" />
                     </LinearLayout>
 
                 </FrameLayout>
@@ -202,7 +204,7 @@
                 app:cardBackgroundColor="@android:color/white"
                 app:cardCornerRadius="5dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@android:color/holo_blue_bright"
+                app:strokeColor="@color/button_color"
                 app:strokeWidth="0.8dp">
 
                 <TextView
@@ -212,10 +214,11 @@
                     android:layout_gravity="center"
                     android:layout_margin="10dp"
                     android:drawableLeft="@drawable/ic_add"
+                    android:drawableTint="@color/button_color"
                     android:gravity="center"
                     android:text="Add to wishlist"
                     android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
-                    android:textColor="@android:color/holo_blue_bright" />
+                    android:textColor="@color/button_color" />
             </com.google.android.material.card.MaterialCardView>
 
             <TextView

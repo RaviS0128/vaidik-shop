@@ -30,19 +30,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="200dp" />
 
-                <com.tbuonomo.viewpagerdotsindicator.SpringDotsIndicator
+                <com.google.android.material.tabs.TabLayout
                     android:id="@+id/indicator"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="10dp"
                     android:layout_marginBottom="10dp"
-                    app:dampingRatio="0.5"
-                    app:dotsColor="@android:color/holo_blue_dark"
-                    app:dotsCornerRadius="2dp"
-                    app:dotsSize="6dp"
-                    app:dotsSpacing="4dp"
-                    app:dotsStrokeWidth="1dp" />
+                    app:tabGravity="center"
+                    app:tabIndicatorColor="@color/purple_500"
+                    app:tabIndicatorHeight="3dp"
+                    app:tabMode="fixed" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"

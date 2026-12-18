@@ -24,4 +24,16 @@ public class ProductPriceSItem{
 	public String getSpecification(){
 		return specification;
 	}
+
+	public void setPrice(int price) {
+		this.price = price;
+	}
+
+	public void setProductSpecificationId(int productSpecificationId) {
+		this.productSpecificationId = productSpecificationId;
+	}
+
+	public void setSpecification(String specification) {
+		this.specification = specification;
+	}
 }

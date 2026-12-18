@@ -7,7 +7,7 @@ plugins {
 android {
     signingConfigs {
         release {
-            storeFile file('/Users/ashwanisingh/AndroidStudioProjects/Vishwaj/keystore/vishwaj.jsk')
+            storeFile file('../keystore/vishwaj.jsk')
             storePassword 'vishwaj'
             keyAlias 'vishwaj'
             keyPassword 'vishwaj'
@@ -18,14 +18,12 @@ android {
     defaultConfig {
         applicationId "com.redforms.vishwaj"
         minSdk 21
-        targetSdk 30
-        versionCode 17
-        versionName "1.0.17"
+        targetSdk 31
+        versionCode 19
+        versionName "1.0.19"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.release
-        targetSdkVersion 31
-        minSdkVersion 21
     }
 
     buildTypes {
@@ -68,7 +66,6 @@ dependencies {
     implementation "android.arch.lifecycle:viewmodel:1.1.1"
     implementation 'com.squareup.retrofit2:adapter-rxjava2:2.9.0'
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
-    implementation 'com.tbuonomo.andrui:viewpagerdotsindicator:4.1.2'
     implementation 'androidx.palette:palette:1.0.0'
     // RxJava
     implementation 'io.reactivex.rxjava2:rxjava:2.2.21'

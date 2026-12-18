@@ -133,7 +133,7 @@ public class HomeFragment extends BaseFragment implements AllCategoryAdapter.Sel
                 binding.paggerOffer.setClipToPadding(false);
                 binding.paggerOffer.setPadding(0, 0, 0, 0);
                 binding.paggerOffer.setPageMargin(24);
-                binding.indicator.setViewPager(binding.paggerOffer);
+                binding.indicator.setupWithViewPager(binding.paggerOffer);
                 binding.paggerOffer.setCurrentItem(1);
                 startAutoSlider(offerModel.getResponseData().size());
             }

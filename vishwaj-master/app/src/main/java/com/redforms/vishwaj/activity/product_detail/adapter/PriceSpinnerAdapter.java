@@ -15,10 +15,13 @@ import java.util.List;
 
 public class PriceSpinnerAdapter extends ArrayAdapter<ProductPriceSItem> {
     private Context mContext;
+    private int fallbackPrice;
 
-    public PriceSpinnerAdapter(Context context, int textViewResourceId, List<ProductPriceSItem> list) {
+    public PriceSpinnerAdapter(Context context, int textViewResourceId,
+                               List<ProductPriceSItem> list, int fallbackPrice) {
         super(context, textViewResourceId, list);
         this.mContext = context;
+        this.fallbackPrice = fallbackPrice;
     }
 
     public View getCustomView(int position, View convertView, ViewGroup parent) {
@@ -27,7 +30,8 @@ public class PriceSpinnerAdapter extends ArrayAdapter<ProductPriceSItem> {
         TextView textPiece = (TextView) layout.findViewById(R.id.textPiece);
         TextView textPrice = (TextView) layout.findViewById(R.id.textPrice);
         textPiece.setText(model.getSpecification());
-        SetRupeesSymbole.setRupees(textPrice, String.valueOf(model.getPrice()));
+        int price = model.getPrice() > 0 ? model.getPrice() : fallbackPrice;
+        SetRupeesSymbole.setRupees(textPrice, String.valueOf(price));
         return layout;
     }
 
@@ -37,7 +41,8 @@ public class PriceSpinnerAdapter extends ArrayAdapter<ProductPriceSItem> {
         TextView textPiece = (TextView) layout.findViewById(R.id.textPiece);
         TextView textPrice = (TextView) layout.findViewById(R.id.textPrice);
         textPiece.setText(model.getSpecification());
-        SetRupeesSymbole.setRupees(textPrice, String.valueOf(model.getPrice()));
+        int price = model.getPrice() > 0 ? model.getPrice() : fallbackPrice;
+        SetRupeesSymbole.setRupees(textPrice, String.valueOf(price));
         return layout;
     }
 

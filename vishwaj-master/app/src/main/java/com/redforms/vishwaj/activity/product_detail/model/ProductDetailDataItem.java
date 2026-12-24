@@ -49,10 +49,10 @@ public class ProductDetailDataItem {
 	private String shortDescription;
 
 	@SerializedName("Price")
-	private int price;
+	private double price;
 
 	@SerializedName("OldPrice")
-	private int oldPrice;
+	private double oldPrice;
 
 	@SerializedName("selectedItems")
 	private List<SelectedPrice> selectedItems;
@@ -121,11 +121,11 @@ public class ProductDetailDataItem {
 	}
 
 	public int getPrice(){
-		return price;
+		return (int) Math.round(price);
 	}
 
 	public int getOldPrice(){
-		return oldPrice;
+		return (int) Math.round(oldPrice);
 	}
 
 	public List<SelectedPrice> getSelectedItems(){

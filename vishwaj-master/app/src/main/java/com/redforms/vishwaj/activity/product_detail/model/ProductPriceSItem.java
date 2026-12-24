@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName;
 public class ProductPriceSItem{
 
 	@SerializedName("price")
-	private int price;
+	private double price;
 
 	@SerializedName("ProductSpecificationId")
 	private int productSpecificationId;
@@ -14,7 +14,7 @@ public class ProductPriceSItem{
 	private String specification;
 
 	public int getPrice(){
-		return price;
+		return (int) Math.round(price);
 	}
 
 	public int getProductSpecificationId(){

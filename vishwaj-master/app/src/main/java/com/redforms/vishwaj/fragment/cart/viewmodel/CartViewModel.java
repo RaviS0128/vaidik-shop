@@ -193,8 +193,6 @@ public class CartViewModel extends AndroidViewModel {
                     @Override
                     public void onError(@NonNull Throwable e) {
                         cartListData.postValue(null);
-                        AppController.sharedStogae().setStringData(StaticContent.IntentKey.ORDER_ID, "");
-
                     }
                 }));
     }

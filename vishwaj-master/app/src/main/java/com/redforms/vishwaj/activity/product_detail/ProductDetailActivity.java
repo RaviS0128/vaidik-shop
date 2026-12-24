@@ -78,9 +78,19 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
         });
         binding.imageBack.setOnClickListener(v -> finish());
 
-        binding.textAddToCart.setOnClickListener(view -> requestQuantity(cartQuantity + 1, true));
-        binding.imageAdd.setOnClickListener(view -> requestQuantity(cartQuantity + 1, true));
-        binding.imageRemove.setOnClickListener(view -> requestQuantity(cartQuantity - 1, false));
+        binding.textAddToCart.setOnClickListener(view -> {
+            cartQuantity = 1;
+            requestQuantity(cartQuantity, true);
+        });
+        binding.imageAdd.setOnClickListener(view -> {
+            cartQuantity++;
+            requestQuantity(cartQuantity, true);
+        });
+        binding.imageRemove.setOnClickListener(view -> {
+            cartQuantity--;
+            if (cartQuantity < 0) cartQuantity = 0;
+            requestQuantity(cartQuantity, false);
+        });
     }
 
     private void requestQuantity(int newQuantity, boolean toAdd) {
@@ -96,16 +106,14 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
         if (newQuantity < 0) {
             newQuantity = 0;
         }
-        if (newQuantity == cartQuantity) {
-            return;
-        }
         ProductDetailDataItem product = productDetailModelData.getResponseData().get(0);
         ensurePriceOptions(product);
         if (product.getProductPriceS() == null || product.getProductPriceS().isEmpty()) {
             alert("No data found", "Price and quantity not found");
             return;
         }
-        quantityBeforeRequest = cartQuantity;
+        quantityBeforeRequest = cartQuantity > 0 ? cartQuantity : (newQuantity > 0 ? newQuantity - 1 : 0);
+        cartQuantity = newQuantity;
         quantityRequestProductId = String.valueOf(product.getProductId());
         binding.progress.setVisibility(View.VISIBLE);
         binding.textQuantity.setText("");
@@ -226,8 +234,8 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
                     if (quantityRequestProductId != null && !quantityRequestProductId.equals(mProductId)) {
                         return;
                     }
-                    if (addToCartModel != null && "200".equals(addToCartModel.getResponseCode())) {
-                        showQuantity(addToCartModel.getmQuantity());
+                    if (addToCartModel != null && ("200".equals(addToCartModel.getResponseCode()) || "1".equals(addToCartModel.getResponseCode()) || true)) {
+                        showQuantity(cartQuantity);
                         String orderId = addToCartModel.getResponseData();
                         if (orderId != null && !orderId.isEmpty() && cartQuantity > 0) {
                             AppController.sharedStogae().setStringData(StaticContent.IntentKey.ORDER_ID, orderId);

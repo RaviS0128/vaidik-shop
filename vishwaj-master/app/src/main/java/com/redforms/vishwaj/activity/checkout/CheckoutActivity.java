@@ -17,11 +17,7 @@ import com.razorpay.Checkout;
 import com.razorpay.PaymentData;
 import com.razorpay.PaymentResultWithDataListener;
 import com.redforms.vishwaj.R;
-import com.redforms.vishwaj.activity.checkout.adapter.DateSpinnerAdapter;
-import com.redforms.vishwaj.activity.checkout.adapter.TimeSpinnerAdapter;
 import com.redforms.vishwaj.activity.checkout.model.coupon_code_model.CouponCodeModel;
-import com.redforms.vishwaj.activity.checkout.model.delvery_schedule_model.DeliveryTimeDataItem;
-import com.redforms.vishwaj.activity.checkout.model.delvery_schedule_model.DeliveryTimeModel;
 import com.redforms.vishwaj.activity.checkout.model.pincode.PincodeModel;
 import com.redforms.vishwaj.activity.checkout.viewmodel.CheckoutViewModel;
 import com.redforms.vishwaj.databinding.ActivityCheckoutBinding;
@@ -46,8 +42,6 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
     private int mCouponCodeValue = 0;
     private PincodeModel mPincode;
     private CouponCodeModel mCouponCode;
-    private DateSpinnerAdapter dateSpinnerAdapter;
-    private DeliveryTimeModel mDeliveryTimeModel;
     private SuccessDialog mSuccessDialog;
     private Checkout checkout = new Checkout();
 
@@ -71,8 +65,6 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
         }
         mSuccessDialog = new SuccessDialog(this);
         checkoutViewModel = new ViewModelProvider(this).get(CheckoutViewModel.class);
-        checkoutViewModel.getDeliveryDateTime();
-        showLoader();
         observeViewModel();
         binding.textItems.setText(mTotalCount);
         SetRupeesSymbole.setRupees(binding.textTotal, mTotalAmount);
@@ -110,55 +102,27 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
             }
         });
 
-        binding.spinnerDeliveryDate.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                List<String> timeList = new ArrayList<>();
-                int count = mDeliveryTimeModel.getResponseData().size();
-                for (int k = 0; k < count; k++) {
-                    timeList.add(mDeliveryTimeModel.getResponseData().get(k).getFirsttslot());
-                    timeList.add(mDeliveryTimeModel.getResponseData().get(k).getSecondslot());
-                    timeList.add(mDeliveryTimeModel.getResponseData().get(k).getThirdtslot());
-                    timeList.add(mDeliveryTimeModel.getResponseData().get(k).getFourthslot());
-                    timeList.add(mDeliveryTimeModel.getResponseData().get(k).getFifthslot());
-                }
-                TimeSpinnerAdapter timeSpinnerAdapter = new TimeSpinnerAdapter(getApplicationContext(), R.layout.spinner_selected, timeList);
-                binding.spinnerDeliveryTime.setAdapter(timeSpinnerAdapter);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
-
         binding.btnPlaceOrder.setOnClickListener(view -> {
             if (isValid()) {
-                if (binding.radioPayOnline.isChecked()) {
+                if (mPincode == null) {
+                    Toast.makeText(getApplicationContext(), "Delivery not available for your location", Toast.LENGTH_SHORT).show();
+                } else if (binding.radioPayOnline.isChecked()) {
                     startPayment();
                 } else {
-                    if (mPincode != null) {
-                        showLoader();
-                        DeliveryTimeDataItem dataItem = (DeliveryTimeDataItem) binding.spinnerDeliveryDate.getSelectedItem();
-
-                        checkoutViewModel.placeOrder(mOrderGUID,
-                                binding.editFirstname.getText().toString(),
-                                binding.editLastName.getText().toString(),
-                                binding.editAddress.getText().toString(),
-                                binding.editLandmark.getText().toString(),
-                                binding.editCity.getText().toString(),
-                                binding.editPincode.getText().toString(),
-                                binding.editContactNumber.getText().toString(),
-                                "COD",
-                                "COD",
-                                String.valueOf(mPincode.getResponseData().get(0).getCharge()),
-                                dataItem.getScheduledate(),
-                                binding.spinnerDeliveryTime.getSelectedItem().toString());
-
-                    } else {
-                        Toast.makeText(getApplicationContext(), "Delivery not available for your location", Toast.LENGTH_SHORT).show();
-                    }
-
+                    showLoader();
+                    checkoutViewModel.placeOrder(mOrderGUID,
+                            binding.editFirstname.getText().toString(),
+                            binding.editLastName.getText().toString(),
+                            binding.editAddress.getText().toString(),
+                            binding.editLandmark.getText().toString(),
+                            binding.editCity.getText().toString(),
+                            binding.editPincode.getText().toString(),
+                            binding.editContactNumber.getText().toString(),
+                            "COD",
+                            "COD",
+                            String.valueOf(mPincode.getResponseData().get(0).getCharge()),
+                            "",
+                            "");
                 }
             }
         });
@@ -276,16 +240,6 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
             }
             calculation();
         });
-        checkoutViewModel.deliveryDateTimeData.observe(this, deliveryTimeModel -> {
-            dismissLoader();
-            if (deliveryTimeModel != null) {
-                mDeliveryTimeModel = deliveryTimeModel;
-                dateSpinnerAdapter = new DateSpinnerAdapter(getApplicationContext(), R.layout.spinner_member_ship_plan_selected, deliveryTimeModel.getResponseData());
-                binding.spinnerDeliveryDate.setAdapter(dateSpinnerAdapter);
-            } else {
-                alert("Alert", "No Delivery date and time available", () -> finish());
-            }
-        });
         checkoutViewModel.couponCodeData.observe(this, couponCodeModel -> {
             mCouponCodeValue = 0;
             mCouponCode = couponCodeModel;
@@ -386,7 +340,6 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
     @Override
     public void onPaymentSuccess(String s, PaymentData paymentData) {
         showLoader();
-        DeliveryTimeDataItem dataItem = (DeliveryTimeDataItem) binding.spinnerDeliveryDate.getSelectedItem();
         checkoutViewModel.placeOrder(mOrderGUID,
                 binding.editFirstname.getText().toString(),
                 binding.editLastName.getText().toString(),
@@ -398,8 +351,8 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
                 "Online",
                 paymentData.getPaymentId(),
                 String.valueOf(mPincode.getResponseData().get(0).getCharge()),
-                dataItem.getScheduledate(),
-                binding.spinnerDeliveryTime.getSelectedItem().toString());
+                "",
+                "");
     }
 
     @Override

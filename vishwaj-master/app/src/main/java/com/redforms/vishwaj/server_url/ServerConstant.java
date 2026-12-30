@@ -47,6 +47,8 @@ public class ServerConstant {
         public static final String DELIVERY_SCHEDULE = BASEURL + "app/schedule";
         public static final String PINCODE = BASEURL + "app/pincode";
         public static final String CHECKOUT = BASEURL + "app/checkout/";
+        public static final String QUOTE = BASEURL + "app/quote/";
+        public static final String RAZORPAY_ORDER = BASEURL + "app/razorpay/order/";
         public static final String MY_ORDERS = BASEURL + "app/myorder/";
         public static final String SEARCH = BASEURL + "app/productbysearch/";
         public static final String INIT_PAYMENT = BASEURL + "app/makepayment/";

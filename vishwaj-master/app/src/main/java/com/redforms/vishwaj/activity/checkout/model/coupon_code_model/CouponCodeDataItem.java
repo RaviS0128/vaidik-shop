@@ -52,4 +52,18 @@ public class CouponCodeDataItem {
 	public int getStatus(){
 		return status;
 	}
+
+	@SerializedName("MinOrder")
+	private double minOrder;
+
+	@SerializedName("MaxDiscount")
+	private double maxDiscount;
+
+	public double getMinOrder(){
+		return minOrder;
+	}
+
+	public double getMaxDiscount(){
+		return maxDiscount;
+	}
 }

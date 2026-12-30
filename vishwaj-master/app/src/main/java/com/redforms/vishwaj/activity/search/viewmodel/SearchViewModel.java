@@ -24,7 +24,13 @@ public class SearchViewModel extends AndroidViewModel {
     private CompositeDisposable compositeDisposable = new CompositeDisposable();
 
 
+    public void cancelSearch() {
+        compositeDisposable.clear();
+    }
+
     public void getSearchResult(String mProductName) {
+        // drop the previous request so an older reply cannot replace a newer one
+        compositeDisposable.clear();
         HashMap<String, String> hashMap = new HashMap<>();
         hashMap.put("username", AppController.sharedStogae().getStringData(StaticContent.UserDetail.USER_NAME));
         hashMap.put("productname", mProductName);

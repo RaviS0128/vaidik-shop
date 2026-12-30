@@ -49,8 +49,15 @@ public class SearchActivity extends AppCompatActivity implements SpecialProductA
 
             @Override
             public void afterTextChanged(Editable editable) {
-                searchViewModel.getSearchResult(editable.toString());
-                binding.progress.setVisibility(View.VISIBLE);
+                binding.textNoResultFound.setVisibility(View.GONE);
+                if (editable.toString().trim().isEmpty()) {
+                    searchViewModel.cancelSearch();
+                    binding.progress.setVisibility(View.GONE);
+                    binding.recyclerSearch.setVisibility(View.GONE);
+                } else {
+                    binding.progress.setVisibility(View.VISIBLE);
+                    searchViewModel.getSearchResult(editable.toString().trim());
+                }
             }
         });
 
@@ -58,6 +65,8 @@ public class SearchActivity extends AppCompatActivity implements SpecialProductA
     }
 
     private void initialization() {
+        binding.recyclerSearch.setLayoutManager(new GridLayoutManager(getApplicationContext(), 2));
+        binding.recyclerSearch.addItemDecoration(new Utility.GridSpacingItemDecoration(2, 0, true));
         searchViewModel = new ViewModelProvider(this).get(SearchViewModel.class);
         observationViewModel();
     }
@@ -69,10 +78,7 @@ public class SearchActivity extends AppCompatActivity implements SpecialProductA
 
             if (searchModel != null) {
                 if (searchModel.getResponseData().size() > 0) {
-                    GridLayoutManager gridLayoutManager = new GridLayoutManager(getApplicationContext(), 2);
-                    binding.recyclerSearch.setLayoutManager(gridLayoutManager);
-                    binding.recyclerSearch.addItemDecoration(new Utility.GridSpacingItemDecoration(2, 0, true));
-                    binding.recyclerSearch.setLayoutManager(gridLayoutManager);
+                    binding.textNoResultFound.setVisibility(View.GONE);
                     binding.recyclerSearch.setVisibility(View.VISIBLE);
 
                     specialProductAdapter = new SpecialProductAdapter(searchModel.getResponseData(), this);

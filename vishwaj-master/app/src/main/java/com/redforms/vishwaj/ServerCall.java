@@ -6,6 +6,8 @@ import com.redforms.vishwaj.activity.checkout.model.delvery_schedule_model.Deliv
 import com.redforms.vishwaj.activity.checkout.model.payment.PaymentInitModel;
 import com.redforms.vishwaj.activity.checkout.model.pincode.PincodeModel;
 import com.redforms.vishwaj.activity.checkout.model.place_order.PlaceOrderModel;
+import com.redforms.vishwaj.activity.checkout.model.quote.QuoteModel;
+import com.redforms.vishwaj.activity.checkout.model.quote.RazorpayOrderModel;
 import com.redforms.vishwaj.activity.my_orders.model.MyOrdersModel;
 import com.redforms.vishwaj.activity.product_detail.model.ProductDetailModel;
 import com.redforms.vishwaj.activity.search.model.SearchModel;
@@ -132,6 +134,14 @@ public class ServerCall {
 
     public Single<PincodeModel> pincode(HashMap<String, String> hashMap) {
         return api.pincode(hashMap);
+    }
+
+    public Single<QuoteModel> quote(HashMap<String, String> hashMap) {
+        return api.quote(hashMap);
+    }
+
+    public Single<RazorpayOrderModel> razorpayOrder(HashMap<String, String> hashMap) {
+        return api.razorpayOrder(hashMap);
     }
 
     public Single<PlaceOrderModel> placeOrder(HashMap<String, String> hashMap) {

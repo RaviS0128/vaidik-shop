@@ -6,6 +6,8 @@ import com.redforms.vishwaj.activity.checkout.model.delvery_schedule_model.Deliv
 import com.redforms.vishwaj.activity.checkout.model.payment.PaymentInitModel;
 import com.redforms.vishwaj.activity.checkout.model.pincode.PincodeModel;
 import com.redforms.vishwaj.activity.checkout.model.place_order.PlaceOrderModel;
+import com.redforms.vishwaj.activity.checkout.model.quote.QuoteModel;
+import com.redforms.vishwaj.activity.checkout.model.quote.RazorpayOrderModel;
 import com.redforms.vishwaj.activity.my_orders.model.MyOrdersModel;
 import com.redforms.vishwaj.activity.product_detail.model.ProductDetailModel;
 import com.redforms.vishwaj.activity.search.model.SearchModel;
@@ -122,6 +124,14 @@ public interface Api {
     @FormUrlEncoded
     @POST(ServerConstant.serverUrl.CHECKOUT)
     Single<PlaceOrderModel> placeOrder(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.QUOTE)
+    Single<QuoteModel> quote(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.RAZORPAY_ORDER)
+    Single<RazorpayOrderModel> razorpayOrder(@FieldMap HashMap<String, String> hashMap);
 
     @FormUrlEncoded
     @POST(ServerConstant.serverUrl.MY_ORDERS)

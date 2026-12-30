@@ -12,6 +12,8 @@ import com.redforms.vishwaj.activity.checkout.model.delvery_schedule_model.Deliv
 import com.redforms.vishwaj.activity.checkout.model.payment.PaymentInitModel;
 import com.redforms.vishwaj.activity.checkout.model.pincode.PincodeModel;
 import com.redforms.vishwaj.activity.checkout.model.place_order.PlaceOrderModel;
+import com.redforms.vishwaj.activity.checkout.model.quote.QuoteModel;
+import com.redforms.vishwaj.activity.checkout.model.quote.RazorpayOrderModel;
 import com.redforms.vishwaj.utility.AppController;
 import com.redforms.vishwaj.utility.StaticContent;
 
@@ -60,6 +62,9 @@ public class CheckoutViewModel extends AndroidViewModel {
         hashMap.put("deliverycharge", mDeliveryCharge);
         hashMap.put("deliverydate", mDeliveryDate);
         hashMap.put("deliveryslot", mDeliverySlot);
+        hashMap.put("couponcode", appliedCoupon);
+        hashMap.put("razorpay_order_id", razorpayOrderId);
+        hashMap.put("razorpay_signature", razorpaySignature);
         compositeDisposable.add(serverCall.placeOrder(hashMap)
                 .subscribeOn(Schedulers.newThread())
                 .subscribeWith(new DisposableSingleObserver<PlaceOrderModel>() {
@@ -133,6 +138,57 @@ public class CheckoutViewModel extends AndroidViewModel {
                 }));
     }
 
+    public String appliedCoupon = "";
+    public String razorpayOrderId = "";
+    public String razorpaySignature = "";
+    public String requestedCoupon = null;   // coupon typed by the user, waiting for the server's answer
+
+    public MutableLiveData<QuoteModel> quoteData = new MutableLiveData<>();
+    public MutableLiveData<RazorpayOrderModel> razorpayData = new MutableLiveData<>();
+    private final CompositeDisposable quoteRequest = new CompositeDisposable();
+
+    private HashMap<String, String> orderFields(String orderGUID, String pincode, String coupon) {
+        HashMap<String, String> hashMap = new HashMap<>();
+        hashMap.put("orderGUID", orderGUID);
+        hashMap.put("UserName", AppController.sharedStogae().getStringData(StaticContent.UserDetail.USER_NAME));
+        hashMap.put("Pincode", pincode);
+        hashMap.put("couponcode", coupon);
+        return hashMap;
+    }
+
+    public void getQuote(String orderGUID, String pincode, String coupon) {
+        quoteRequest.clear();   // only the latest answer counts
+        quoteRequest.add(serverCall.quote(orderFields(orderGUID, pincode, coupon))
+                .subscribeOn(Schedulers.newThread())
+                .subscribeWith(new DisposableSingleObserver<QuoteModel>() {
+                    @Override
+                    public void onSuccess(@NonNull QuoteModel model) {
+                        quoteData.postValue(model);
+                    }
+
+                    @Override
+                    public void onError(@NonNull Throwable e) {
+                        quoteData.postValue(new QuoteModel());
+                    }
+                }));
+    }
+
+    public void createRazorpayOrder(String orderGUID, String pincode) {
+        compositeDisposable.add(serverCall.razorpayOrder(orderFields(orderGUID, pincode, appliedCoupon))
+                .subscribeOn(Schedulers.newThread())
+                .subscribeWith(new DisposableSingleObserver<RazorpayOrderModel>() {
+                    @Override
+                    public void onSuccess(@NonNull RazorpayOrderModel model) {
+                        razorpayData.postValue(model);
+                    }
+
+                    @Override
+                    public void onError(@NonNull Throwable e) {
+                        razorpayData.postValue(new RazorpayOrderModel());
+                    }
+                }));
+    }
+
     public void couponCode(String mCouponcode) {
         HashMap<String, String> hashMap = new HashMap<>();
         hashMap.put("code", mCouponcode);
@@ -159,5 +215,6 @@ public class CheckoutViewModel extends AndroidViewModel {
     @Override
     protected void onCleared() {
         super.onCleared();
+        quoteRequest.clear();
     }
 }

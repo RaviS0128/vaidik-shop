@@ -173,8 +173,10 @@ public class CheckoutViewModel extends AndroidViewModel {
                 }));
     }
 
-    public void createRazorpayOrder(String orderGUID, String pincode) {
-        compositeDisposable.add(serverCall.razorpayOrder(orderFields(orderGUID, pincode, appliedCoupon))
+    public void createRazorpayOrder(String orderGUID, String pincode, HashMap<String, String> address) {
+        HashMap<String, String> fields = orderFields(orderGUID, pincode, appliedCoupon);
+        fields.putAll(address);
+        compositeDisposable.add(serverCall.razorpayOrder(fields)
                 .subscribeOn(Schedulers.newThread())
                 .subscribeWith(new DisposableSingleObserver<RazorpayOrderModel>() {
                     @Override

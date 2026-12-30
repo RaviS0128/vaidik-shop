@@ -26,6 +26,7 @@ import com.redforms.vishwaj.utility.SuccessDialog;
 
 import org.json.JSONObject;
 
+import java.util.HashMap;
 import java.util.Locale;
 
 public class CheckoutActivity extends BaseActivity implements PaymentResultWithDataListener {
@@ -99,7 +100,7 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
                 Toast.makeText(getApplicationContext(), "Delivery not available for your location", Toast.LENGTH_SHORT).show();
             } else if (binding.radioPayOnline.isChecked()) {
                 showLoader();
-                checkoutViewModel.createRazorpayOrder(mOrderGUID, pincode());
+                checkoutViewModel.createRazorpayOrder(mOrderGUID, pincode(), addressFields());
             } else {
                 checkoutViewModel.razorpayOrderId = "";
                 checkoutViewModel.razorpaySignature = "";
@@ -113,6 +114,17 @@ public class CheckoutActivity extends BaseActivity implements PaymentResultWithD
 
     private String pincode() {
         return binding.editPincode.getText().toString().trim();
+    }
+
+    private HashMap<String, String> addressFields() {
+        HashMap<String, String> address = new HashMap<>();
+        address.put("FirstName", binding.editFirstname.getText().toString());
+        address.put("LastName", binding.editLastName.getText().toString());
+        address.put("Address", binding.editAddress.getText().toString());
+        address.put("Landmark", binding.editLandmark.getText().toString());
+        address.put("City", binding.editCity.getText().toString());
+        address.put("Contactnumber", binding.editContactNumber.getText().toString());
+        return address;
     }
 
     private void refreshQuote() {

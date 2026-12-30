@@ -12,6 +12,13 @@ public class LoginModel{
 	@SerializedName("responseCode")
 	private String responseCode;
 
+	@SerializedName("token")
+	private String token;
+
+	public String getToken(){
+		return token;
+	}
+
 	public List<LoginDataItem> getResponseData(){
 		return responseData;
 	}

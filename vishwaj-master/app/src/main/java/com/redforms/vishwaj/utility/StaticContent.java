@@ -191,6 +191,7 @@ public class StaticContent {
     public static class UserDetail {
         public static final String USER_PASSWORD = "user-password";
         public static final String USER_ID = "user-id";
+        public static final String LOGIN_TOKEN = "login-token";
         public static final String FIRST_NAME = "first-name";
         public static final String LAST_NAME = "last-name";
         public static final String SHIPPING_ADDRESS = "shipping-address";

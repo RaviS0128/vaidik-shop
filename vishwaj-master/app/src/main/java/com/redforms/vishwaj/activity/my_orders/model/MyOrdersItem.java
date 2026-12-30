@@ -23,6 +23,27 @@ public class MyOrdersItem {
 	@SerializedName("orderdate")
 	private String orderdate;
 
+	@SerializedName("CanCancel")
+	private boolean canCancel;
+
+	@SerializedName("CanReturn")
+	private boolean canReturn;
+
+	@SerializedName("RefundInfo")
+	private String refundInfo;
+
+	public boolean isCanCancel(){
+		return canCancel;
+	}
+
+	public boolean isCanReturn(){
+		return canReturn;
+	}
+
+	public String getRefundInfo(){
+		return refundInfo;
+	}
+
 	public String getOrderdeliverystatus(){
 		return orderdeliverystatus;
 	}

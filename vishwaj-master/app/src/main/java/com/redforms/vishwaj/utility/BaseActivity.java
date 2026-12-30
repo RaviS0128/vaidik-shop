@@ -1,5 +1,8 @@
 package com.redforms.vishwaj.utility;
 
+import io.reactivex.schedulers.Schedulers;
+import java.util.HashMap;
+import com.redforms.vishwaj.ServerCall;
 import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
@@ -93,7 +96,11 @@ public class BaseActivity extends AppCompatActivity {
                 .setTitle("Logout")
                 .setMessage("Are you really want to logout?")
                 .setPositiveButton("Yes", /* listener = */ (dialogInterface, i) -> {
+                    String token = AppController.sharedStogae().getStringData(StaticContent.UserDetail.LOGIN_TOKEN);
+                    HashMap<String, String> map = new HashMap<>();
+                    map.put("username", AppController.sharedStogae().getStringData(StaticContent.UserDetail.USER_NAME));
                     AppController.sharedStogae().clearSharedPreference();
+                    new ServerCall().logout(map, token).subscribeOn(Schedulers.io()).subscribe(result -> { }, error -> { });
                     Toast.makeText(getApplicationContext(), "Log out successfully", Toast.LENGTH_SHORT).show();
                     NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager().findFragmentById(R.id.host);
                     NavController navController = navHostFragment.getNavController();

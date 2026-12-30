@@ -1,5 +1,6 @@
 package com.redforms.vishwaj.fragment.splash;
 
+import com.redforms.vishwaj.utility.AppController;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.LayoutInflater;
@@ -44,7 +45,8 @@ public class SplashFragment extends BaseFragment {
         dashboard = SplashFragmentDirections.actionSplashFragmentToHomeNavigationFragment();
         Handler handler = new Handler();
         handler.postDelayed(() -> {
-            if (getStringData(StaticContent.UserDetail.USER_ID).isEmpty()) {
+            if (getStringData(StaticContent.UserDetail.LOGIN_TOKEN).isEmpty()) {
+                AppController.sharedStogae().clearSharedPreference();
                 Navigation.findNavController(binding.getRoot()).navigate(login);
             } else {
                 Navigation.findNavController(binding.getRoot()).navigate(dashboard);

@@ -18,8 +18,15 @@ import java.util.List;
 public class MyOrdersAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private List<MyOrdersItem> myOrdersList;
 
-    public MyOrdersAdapter(List<MyOrdersItem> myOrdersList) {
+    public interface OrderActionListener {
+        void onOrderAction(MyOrdersItem order, boolean cancel);
+    }
+
+    private final OrderActionListener listener;
+
+    public MyOrdersAdapter(List<MyOrdersItem> myOrdersList, OrderActionListener listener) {
         this.myOrdersList = myOrdersList;
+        this.listener = listener;
     }
 
     @NonNull
@@ -37,6 +44,11 @@ public class MyOrdersAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         hold.binding.setOrders(data);
         OrdersItemAdapter ordersItemAdapter = new OrdersItemAdapter(data.getGetMyorderproducts());
         hold.binding.recyclerItem.setAdapter(ordersItemAdapter);
+
+        boolean cancel = data.isCanCancel();
+        hold.binding.btnOrderAction.setVisibility(cancel || data.isCanReturn() ? View.VISIBLE : View.GONE);
+        hold.binding.btnOrderAction.setText(cancel ? "Cancel order" : "Return order");
+        hold.binding.btnOrderAction.setOnClickListener(v -> listener.onOrderAction(data, cancel));
 
 
 

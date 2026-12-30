@@ -234,7 +234,7 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
                     if (quantityRequestProductId != null && !quantityRequestProductId.equals(mProductId)) {
                         return;
                     }
-                    if (addToCartModel != null && ("200".equals(addToCartModel.getResponseCode()) || "1".equals(addToCartModel.getResponseCode()) || true)) {
+                    if (addToCartModel != null && !"100".equals(addToCartModel.getResponseCode())) {
                         showQuantity(cartQuantity);
                         String orderId = addToCartModel.getResponseData();
                         if (orderId != null && !orderId.isEmpty() && cartQuantity > 0) {
@@ -250,7 +250,8 @@ public class ProductDetailActivity extends BaseActivity implements SpecialProduc
                         LocalBroadcastManager.getInstance(getApplicationContext()).sendBroadcast(intentHomeNavigation);
                     } else {
                         showQuantity(quantityBeforeRequest);
-                        showSnakeBar("Unable to add to cart", binding.getRoot());
+                        showSnakeBar(addToCartModel != null && addToCartModel.getMessage() != null
+                                ? addToCartModel.getMessage() : "Unable to add to cart", binding.getRoot());
                     }
                 });
     }

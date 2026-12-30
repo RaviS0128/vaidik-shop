@@ -30,7 +30,21 @@ import com.redforms.vishwaj.server_url.ServerConstant;
 
 import java.util.HashMap;
 
+import android.content.Context;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
+
+import com.redforms.vishwaj.activity.home.HomeActivity;
+import com.redforms.vishwaj.activity.my_orders.model.OrderActionModel;
+import com.redforms.vishwaj.utility.AppController;
+import com.redforms.vishwaj.utility.StaticContent;
+
 import io.reactivex.Single;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -39,7 +53,22 @@ public class ServerCall {
     private Api api;
 
     public ServerCall() {
+        OkHttpClient client = new OkHttpClient.Builder()
+                .addInterceptor(chain -> {
+                    String token = AppController.sharedStogae().getStringData(StaticContent.UserDetail.LOGIN_TOKEN);
+                    Request request = chain.request();
+                    if (!token.isEmpty()) {
+                        request = request.newBuilder().header("Authorization", "Bearer " + token).build();
+                    }
+                    Response response = chain.proceed(request);
+                    if (response.code() == 401 && !token.isEmpty()) {
+                        sessionExpired();
+                    }
+                    return response;
+                })
+                .build();
         api = new Retrofit.Builder()
+                .client(client)
                 .baseUrl(ServerConstant.serverUrl.BASEURL)
                 .addConverterFactory(GsonConverterFactory.create())
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
@@ -47,6 +76,28 @@ public class ServerCall {
                 .create(Api.class);
     }
 
+
+    private static void sessionExpired() {
+        AppController.sharedStogae().clearSharedPreference();
+        new Handler(Looper.getMainLooper()).post(() -> {
+            Context context = AppController.getInstance();
+            Toast.makeText(context, "Please login again", Toast.LENGTH_LONG).show();
+            context.startActivity(new Intent(context, HomeActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        });
+    }
+
+    public Single<OrderActionModel> cancelOrder(HashMap<String, String> hashMap) {
+        return api.cancelOrder(hashMap);
+    }
+
+    public Single<OrderActionModel> returnOrder(HashMap<String, String> hashMap) {
+        return api.returnOrder(hashMap);
+    }
+
+    public Single<OrderActionModel> logout(HashMap<String, String> hashMap, String token) {
+        return api.logout(hashMap, "Bearer " + token);
+    }
 
     public Single<SignupModel> signup(HashMap<String, String> hashMap) {
         return api.signup(hashMap);

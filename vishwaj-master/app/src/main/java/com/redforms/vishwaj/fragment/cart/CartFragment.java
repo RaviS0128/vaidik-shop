@@ -113,6 +113,9 @@ public class CartFragment extends BaseFragment implements CartAdapter.SelectedCa
         cartViewModel.addToCartData.observe(getViewLifecycleOwner()
                 , addToCartModel -> {
                     if (addToCartModel != null) {
+                       if ("100".equals(addToCartModel.getResponseCode()) && addToCartModel.getMessage() != null) {
+                           Toast.makeText(getContext(), addToCartModel.getMessage(), Toast.LENGTH_SHORT).show();
+                       }
                        cartViewModel.myCart();
                     }
                 });

@@ -1,5 +1,6 @@
 package com.redforms.vishwaj.activity.all_product;
 
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
@@ -93,6 +94,10 @@ public class AllProductActivity extends BaseActivity implements ProductAdapter.S
                             Intent intentHomeNavigation = new Intent(StaticContent.IntentFilter.DASHBOARD);
                             intent.putExtra(StaticContent.IntentKey.REFRESH_CART_LIST, true);
                             LocalBroadcastManager.getInstance(getApplicationContext()).sendBroadcast(intentHomeNavigation);
+                        } else {
+                            productList.get(addToCartModel.getmProductPosition()).setAddingToCart(false);
+                            adapter.notifyItemChanged(addToCartModel.getmProductPosition(), true);
+                            Toast.makeText(this, addToCartModel.getMessage(), Toast.LENGTH_SHORT).show();
                         }
                     }
                 });

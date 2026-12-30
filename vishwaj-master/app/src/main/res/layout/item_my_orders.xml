@@ -103,6 +103,21 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/textRefund"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:text="@{orders.refundInfo}"
+                android:textColor="@color/secondary_text" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOrderAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:visibility="gone" />
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"

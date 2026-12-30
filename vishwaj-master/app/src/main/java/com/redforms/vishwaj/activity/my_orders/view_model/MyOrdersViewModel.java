@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.redforms.vishwaj.ServerCall;
 import com.redforms.vishwaj.activity.my_orders.model.MyOrdersModel;
+import com.redforms.vishwaj.activity.my_orders.model.OrderActionModel;
 import com.redforms.vishwaj.utility.AppController;
 import com.redforms.vishwaj.utility.StaticContent;
 
@@ -22,6 +23,30 @@ public class MyOrdersViewModel extends AndroidViewModel {
     private ServerCall serverCall = new ServerCall();
     private CompositeDisposable compositeDisposable = new CompositeDisposable();
 
+
+    public MutableLiveData<String> actionMessage = new MutableLiveData<>();
+
+    public void orderAction(String orderGUID, String reason, boolean cancel) {
+        HashMap<String, String> hashMap = new HashMap<>();
+        hashMap.put("username", AppController.sharedStogae().getStringData(StaticContent.UserDetail.USER_NAME));
+        hashMap.put("orderGUID", orderGUID);
+        hashMap.put("reason", reason);
+        compositeDisposable.add((cancel ? serverCall.cancelOrder(hashMap) : serverCall.returnOrder(hashMap))
+                .subscribeOn(Schedulers.newThread())
+                .subscribeWith(new DisposableSingleObserver<OrderActionModel>() {
+                    @Override
+                    public void onSuccess(@NonNull OrderActionModel result) {
+                        actionMessage.postValue(result.getMessage());
+                        myOrders();
+                    }
+
+                    @Override
+                    public void onError(@NonNull Throwable e) {
+                        actionMessage.postValue("Could not reach the server. Check your orders before trying again.");
+                        myOrders();
+                    }
+                }));
+    }
 
     public void myOrders() {
         HashMap<String, String> hashMap = new HashMap<>();

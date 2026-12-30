@@ -9,6 +9,7 @@ import com.redforms.vishwaj.activity.checkout.model.place_order.PlaceOrderModel;
 import com.redforms.vishwaj.activity.checkout.model.quote.QuoteModel;
 import com.redforms.vishwaj.activity.checkout.model.quote.RazorpayOrderModel;
 import com.redforms.vishwaj.activity.my_orders.model.MyOrdersModel;
+import com.redforms.vishwaj.activity.my_orders.model.OrderActionModel;
 import com.redforms.vishwaj.activity.product_detail.model.ProductDetailModel;
 import com.redforms.vishwaj.activity.search.model.SearchModel;
 import com.redforms.vishwaj.fragment.cart.model.CartModel;
@@ -33,6 +34,7 @@ import java.util.HashMap;
 import io.reactivex.Single;
 import retrofit2.http.FieldMap;
 import retrofit2.http.FormUrlEncoded;
+import retrofit2.http.Header;
 import retrofit2.http.POST;
 
 
@@ -137,6 +139,18 @@ public interface Api {
     @POST(ServerConstant.serverUrl.MY_ORDERS)
     Single<MyOrdersModel> myOrders(@FieldMap HashMap<String, String> hashMap);
 
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.ORDER_CANCEL)
+    Single<OrderActionModel> cancelOrder(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.ORDER_RETURN)
+    Single<OrderActionModel> returnOrder(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.LOGOUT)
+    Single<OrderActionModel> logout(@FieldMap HashMap<String, String> hashMap, @Header("Authorization") String authorization);
 
     @FormUrlEncoded
     @POST(ServerConstant.serverUrl.PINCODE)

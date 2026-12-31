@@ -38,6 +38,7 @@ import android.widget.Toast;
 
 import com.redforms.vishwaj.activity.home.HomeActivity;
 import com.redforms.vishwaj.activity.my_orders.model.OrderActionModel;
+import com.redforms.vishwaj.activity.support.TicketModel;
 import com.redforms.vishwaj.utility.AppController;
 import com.redforms.vishwaj.utility.StaticContent;
 
@@ -97,6 +98,22 @@ public class ServerCall {
 
     public Single<OrderActionModel> logout(HashMap<String, String> hashMap, String token) {
         return api.logout(hashMap, "Bearer " + token);
+    }
+
+    public Single<TicketModel> ticketList(HashMap<String, String> hashMap) {
+        return api.ticketList(hashMap);
+    }
+
+    public Single<TicketModel> ticketDetail(HashMap<String, String> hashMap) {
+        return api.ticketDetail(hashMap);
+    }
+
+    public Single<OrderActionModel> ticketCreate(HashMap<String, String> hashMap) {
+        return api.ticketCreate(hashMap);
+    }
+
+    public Single<OrderActionModel> ticketReply(HashMap<String, String> hashMap) {
+        return api.ticketReply(hashMap);
     }
 
     public Single<SignupModel> signup(HashMap<String, String> hashMap) {

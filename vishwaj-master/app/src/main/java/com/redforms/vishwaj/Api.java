@@ -10,6 +10,7 @@ import com.redforms.vishwaj.activity.checkout.model.quote.QuoteModel;
 import com.redforms.vishwaj.activity.checkout.model.quote.RazorpayOrderModel;
 import com.redforms.vishwaj.activity.my_orders.model.MyOrdersModel;
 import com.redforms.vishwaj.activity.my_orders.model.OrderActionModel;
+import com.redforms.vishwaj.activity.support.TicketModel;
 import com.redforms.vishwaj.activity.product_detail.model.ProductDetailModel;
 import com.redforms.vishwaj.activity.search.model.SearchModel;
 import com.redforms.vishwaj.fragment.cart.model.CartModel;
@@ -151,6 +152,22 @@ public interface Api {
     @FormUrlEncoded
     @POST(ServerConstant.serverUrl.LOGOUT)
     Single<OrderActionModel> logout(@FieldMap HashMap<String, String> hashMap, @Header("Authorization") String authorization);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.TICKET_LIST)
+    Single<TicketModel> ticketList(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.TICKET_DETAIL)
+    Single<TicketModel> ticketDetail(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.TICKET_CREATE)
+    Single<OrderActionModel> ticketCreate(@FieldMap HashMap<String, String> hashMap);
+
+    @FormUrlEncoded
+    @POST(ServerConstant.serverUrl.TICKET_REPLY)
+    Single<OrderActionModel> ticketReply(@FieldMap HashMap<String, String> hashMap);
 
     @FormUrlEncoded
     @POST(ServerConstant.serverUrl.PINCODE)

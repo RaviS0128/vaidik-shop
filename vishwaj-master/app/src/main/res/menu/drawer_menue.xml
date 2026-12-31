@@ -17,6 +17,11 @@
         android:title="@string/my_orders"
         app:showAsAction="always" />
     <item
+        android:id="@+id/support"
+        android:icon="@drawable/ic_about_us"
+        android:title="Support"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/cart"
         android:icon="@drawable/ic_cart"
         android:title="@string/cart"

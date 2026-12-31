@@ -51,6 +51,10 @@ public class ServerConstant {
         public static final String ORDER_CANCEL = BASEURL + "app/ordercancel/";
         public static final String ORDER_RETURN = BASEURL + "app/orderreturn/";
         public static final String LOGOUT = BASEURL + "app/logout/";
+        public static final String TICKET_LIST = BASEURL + "app/ticketlist/";
+        public static final String TICKET_DETAIL = BASEURL + "app/ticketdetail/";
+        public static final String TICKET_CREATE = BASEURL + "app/ticketcreate/";
+        public static final String TICKET_REPLY = BASEURL + "app/ticketreply/";
         public static final String RAZORPAY_ORDER = BASEURL + "app/razorpay/order/";
         public static final String MY_ORDERS = BASEURL + "app/myorder/";
         public static final String SEARCH = BASEURL + "app/productbysearch/";

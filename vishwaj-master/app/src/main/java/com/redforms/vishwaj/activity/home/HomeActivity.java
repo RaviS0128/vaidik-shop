@@ -15,6 +15,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.redforms.vishwaj.BuildConfig;
 import com.redforms.vishwaj.R;
 import com.redforms.vishwaj.activity.my_orders.MyOrdersActivity;
+import com.redforms.vishwaj.activity.support.SupportActivity;
 import com.redforms.vishwaj.activity.search.SearchActivity;
 import com.redforms.vishwaj.activity.wishList.WishListActivity;
 import com.redforms.vishwaj.databinding.ActivityHomeBinding;
@@ -74,6 +75,10 @@ public class HomeActivity extends BaseActivity {
                     binding.drawerLayout.closeDrawer(GravityCompat.START);
                     Intent intent = new Intent(this, MyOrdersActivity.class);
                     startActivity(intent);
+                    break;
+                }
+                case R.id.support: {
+                    startActivity(new Intent(this, SupportActivity.class));
                     break;
                 }
                 case R.id.cart: {
